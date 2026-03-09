@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar de Semis H2 | Trans Bahia</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Propio -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Remix Icons (iconos profesionales) -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <i class="ri-truck-fill logo-icon"></i>
+            <h1>Trans Bahia <span class="highlight">- H2 Logistics</span></h1>
+        </div>
+        <div class="sync-status">
+            <i class="ri-refresh-line"></i>
+            <span id="ultima-sincronizacion">Conectando...</span>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <!-- SECCIÓN 1: Historial / Buscador -->
+        <section class="card search-section">
+            <div class="card-header">
+                <h2><i class="ri-search-eye-line"></i> Consulta de Historial por Semi</h2>
+                <p>Ingrese el ID del semirremolque para ver sus últimos movimientos</p>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="input-buscar-semi" placeholder="Ej: 1122" onkeypress="handleEnter(event)">
+                <button onclick="buscarHistorial()"><i class="ri-search-line"></i> Buscar</button>
+            </div>
+
+            <div id="historial-loading" class="hidden">
+                <div class="spinner"></div> Buscando datos...
+            </div>
+
+            <div class="table-container fade-in hidden" id="historial-container">
+                <table id="tabla-historial">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Movimiento / Destino</th>
+                            <th>Chofer</th>
+                            <th>Tractor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-historial">
+                        <!-- Filas insertadas por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: Radar General -->
+        <section class="card radar-section">
+            <div class="card-header">
+                <h2><i class="ri-radar-line"></i> Estado Actual de Flota H2</h2>
+                <button class="btn-secondary" onclick="cargarRadarGeneral()"><i class="ri-refresh-line"></i> Actualizar</button>
+            </div>
+
+            <div id="radar-loading" class="hidden">
+                <div class="spinner"></div> Sincronizando flota...
+            </div>
+
+            <div class="kpi-container" id="kpi-resumen">
+                <!-- Tarjetas de resumen métrico insertadas por JS -->
+            </div>
+
+            <div class="radar-grid fade-in hidden" id="radar-container">
+                
+                <!-- Columna EN CAMPANA -->
+                <div class="radar-column campana">
+                    <h3>Cargando en Campana <span class="badge badge-orange" id="count-campana">0</span></h3>
+                    <div class="semi-list" id="lista-campana">
+                        <!-- Semis en campana -->
+                    </div>
+                </div>
+
+                <!-- Columna EN RUTA/CLIENTES -->
+                <div class="radar-column ruta">
+                    <h3>Ubicación General / Clientes <span class="badge badge-blue" id="count-ruta">0</span></h3>
+                    <div class="semi-list" id="lista-ruta">
+                        <!-- Semis en ruta -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Archivo JS -->
+    <script src="app.js"></script>
+</body>
+</html>
